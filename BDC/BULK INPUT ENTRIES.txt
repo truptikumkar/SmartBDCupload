@@ -1,0 +1,23 @@
+PLANT	USERID	NAME	DEPARTMENT	TYPEUSER	PASSWORD
+1110	USERA	RAHUL	VEPT	            A	       USERA$12345
+1110	USERB	PRIYA	ETB	            B  	       USERB$12345
+1110	USERC	AMIT	VEPDC	            C	       USERC$12345
+1110	USERD	KUNAL	VEPT	            D	       USERD$12345
+1110	USERE	SOUMYA	ETB	            E  	       USERE$12345
+1110	USERF	ANSHUL	VEPDC               F	       USERF$12345
+1110	USERG	TANVI	ETB	            G	       USERG$12345
+1110	USERH	VARSHA	VEPT	            H	       USERH$12345
+1110	USERI	ROHIT	ETB          	    I	       USERI$12345
+1110	USERJ	SIMRAN	VEPDC	            J	       USERJ$12345
+1110	USERK	AKASH	VEPT	            K	       USERK$12345
+1110	USERL	NEHA	ETB	            L	       USERL$12345
+1110	USERM	SIDDHAN VEPDC	            M	       USERM$12345
+1110	USERN	RIA	VEPT	            N	       USERN$12345
+1110	USERO	NIKHIL	ETB	            O	       USERO$12345
+1110	USERP	ANITA	VEPDC	            P	       USERP$12345
+1110	USERQ	GAURAV	VEPT	            Q	       USERQ$12345
+1110	USERR	SHREYA	ETB	            R	       USERR$12345
+1110	USERS	MAYANK	VEPDC	            S	       USERS$12345
+1110	USERT	ISHA	VEPT	            T	       USERT$12345
+
+(The entries for the program must be separated by , or any other separator and the entries should be like this- 1110,USERA,RAHUL,VEPT,A	       ,USERA$12345)

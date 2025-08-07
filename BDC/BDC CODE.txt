@@ -1,0 +1,119 @@
+*  report ZBDC30_PROGRAM
+*       no standard page heading line-size 255.
+* Include bdcrecx1_s:
+* The call transaction using is called WITH AUTHORITY-CHECK!
+* If you have own auth.-checks you can use include bdcrecx1 instead.
+*include bdcrecx1_s.
+*parameters: dataset(132) lower case.
+***    DO NOT CHANGE - the generated data section - DO NOT CHANGE    ***
+*
+*   If it is nessesary to change the data section use the rules:
+*   1.) Each definition of a field exists of two lines
+*   2.) The first line shows exactly the comment
+*       &#39;* data element: &#39; followed with the data element
+*       which describes the field.
+*       If you don&#39;t have a data element use the
+*       comment without a data element name
+*   3.) The second line shows the fieldname of the
+*       structure, the fieldname must consist of
+*       a fieldname and optional the character &#39;_&#39; and
+*       three numbers and the field length in brackets
+*   4.) Each field must be type C.
+*
+*** Generated data section with specific formatting - DO NOT CHANGE  ***
+data: begin of record,
+* data element:
+        PLA_001(012),
+* data element:
+        USE_002(012),
+* data element:
+        NAM_003(012),
+* data element:
+        DEP_004(012),
+* data element:
+        TYP_005(012),
+* data element:
+
+        PAS_006(012),
+      end of record.
+*** End generated data section ***
+*l = .
+start-of-selection.
+*perform open_group.
+  LOOP AT it_tb INTO wa_tb.
+    refresh : bdcdata.
+    clear   bdcdata.
+
+*perform open_dataset using dataset.
+
+if sy-subrc &lt;&gt; 0. exit. endif.
+perform bdc_dynpro      using &#39;ZTEST_BDC17&#39; &#39;0100&#39;.
+perform bdc_field       using &#39;BDC_OKCODE&#39;
+                              &#39;=SUBMIT&#39;.
+perform bdc_field       using &#39;BDC_CURSOR&#39;
+                              &#39;PAS&#39;.
+perform bdc_field       using &#39;PLA&#39;
+                              wa_tb-PLANT.
+perform bdc_field       using &#39;USE&#39;
+                               wa_tb-USERID.
+perform bdc_field       using &#39;NAM&#39;
+                               wa_tb-NAME.
+perform bdc_field       using &#39;DEP&#39;
+                               wa_tb-DEPARTMENT.
+perform bdc_field       using &#39;TYP&#39;
+                               wa_tb-TYPEUSER.
+perform bdc_field       using &#39;PAS&#39;
+                               wa_tb-PASSWORD.
+*perform bdc_transaction using &#39;ZBDC17&#39;.
+*
+*IF SY-INDEX = LINES( it_tb ) .
+ CALL TRANSACTION &#39;ZBDC17&#39; USING bdcdata MODE &#39;N&#39; UPDATE &#39;S&#39;.
+*ENDIF.
+*n = n+1.
+*CLEAR wa_tb.
+*perform close_dataset using dataset.
+
+ENDLOOP.
+*perform close_group.
+FORM open_group.
+  CALL FUNCTION &#39;BDC_OPEN_GROUP&#39;
+    EXPORTING
+      client   = sy-mandt
+      group    = &#39;ZMYSESSION&#39;
+      user     = sy-uname
+      keep     = &#39;X&#39;.
+ENDFORM.
+FORM close_group.
+  CALL FUNCTION &#39;BDC_CLOSE_GROUP&#39;.
+ENDFORM.
+
+FORM bdc_transaction USING tcode.
+  CALL FUNCTION &#39;BDC_INSERT&#39;
+    EXPORTING
+      tcode     = tcode
+    TABLES
+      dynprotab = bdcdata.
+  WRITE: /(25) &#39;BDC_INSERT&#39;(I03),
+  tcode,
+  (12) &#39;returncode:&#39;(I05),
+  sy-subrc.
+ENDFORM.
+*----------------------------------------------------------------------*
+*        Start new screen                                              *
+*----------------------------------------------------------------------*
+FORM bdc_dynpro USING program dynpro.
+  CLEAR bdcdata.
+  bdcdata-program  = program.
+  bdcdata-dynpro   = dynpro.
+  bdcdata-dynbegin = &#39;X&#39;.
+  APPEND bdcdata.
+ENDFORM.
+*----------------------------------------------------------------------*
+*        Insert field                                                  *
+*----------------------------------------------------------------------*
+FORM bdc_field USING fnam fval.
+  CLEAR bdcdata.
+  bdcdata-fnam = fnam.
+  bdcdata-fval = fval.
+  APPEND bdcdata.
+ENDFORM.
